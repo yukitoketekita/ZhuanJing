@@ -1,8 +1,21 @@
-# ZhuanJing
+<p align="center">
+  <img src="branding/ZhuanJing.svg" width="112" height="112" alt="ZhuanJing">
+</p>
 
-An offline Android live wallpaper app that switches between portrait and landscape collections as you rotate your device.
+<h1 align="center">转景 · ZhuanJing</h1>
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
+<p align="center">An offline Android live wallpaper app with separate collections for portrait and landscape.</p>
+
+<p align="center">
+  <a href="https://github.com/yukitoketekita/ZhuanJing/releases/latest"><img src="https://img.shields.io/github/v/release/yukitoketekita/ZhuanJing?color=315B41" alt="Latest release"></a>
+  <a href="https://github.com/yukitoketekita/ZhuanJing/actions/workflows/android.yml"><img src="https://github.com/yukitoketekita/ZhuanJing/actions/workflows/android.yml/badge.svg?branch=main" alt="Android build"></a>
+  <a href="#installation"><img src="https://img.shields.io/badge/Android-8.0%2B-42765B" alt="Android 8.0+"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-52665A" alt="Apache License 2.0"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/yukitoketekita/ZhuanJing/releases/latest"><strong>Download APK</strong></a> · <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a>
+</p>
 
 ## Contents
 
