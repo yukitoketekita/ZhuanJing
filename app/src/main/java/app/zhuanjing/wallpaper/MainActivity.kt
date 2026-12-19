@@ -3,7 +3,7 @@ package app.zhuanjing.wallpaper
 import android.app.WallpaperManager
 import android.app.ActivityManager
 import android.content.SharedPreferences
-import android.net.Uri
+import androidx.core.net.toUri
 import android.provider.Settings
 import android.content.ComponentName
 import android.content.Intent
@@ -246,7 +246,7 @@ class MainActivity: ComponentActivity() {
      Switch(checked=keepAlive,onCheckedChange={ enabled ->
       if(!enabled) { store.setKeepAlive(false);KeepAliveService.stop(context) }
       else if(KeepAliveService.notificationAllowed(context)) enableKeepAlive()
-      else if(Build.VERSION.SDK_INT>=33) notifications.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+      else notifications.launch(android.Manifest.permission.POST_NOTIFICATIONS)
      })
     }
     Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
@@ -259,7 +259,7 @@ class MainActivity: ComponentActivity() {
     }
     TextButton(onClick={
      runCatching { context.startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) }
-      .onFailure { runCatching { context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.parse("package:"+context.packageName))) }.onFailure { notify("当前系统未提供此设置入口") } }
+      .onFailure { runCatching { context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,("package:"+context.packageName).toUri())) }.onFailure { notify("当前系统未提供此设置入口") } }
     }) { Text("打开省电设置") }
    }
 
@@ -282,7 +282,7 @@ class MainActivity: ComponentActivity() {
   })
  }
  editing?.let { photo -> CropEditor(photo,store,aspect,onDismiss={editing=null},onSave={store.update(portrait,it);revision++;editing=null},onRemove={store.remove(portrait,photo);revision++;editing=null}) }
- if(about) AlertDialog(onDismissRequest={about=false},title={Text("关于转景")},text={Text("转景 0.2.2\n\n免费开源 · Apache-2.0\n没有联网权限、广告 SDK 或统计服务。后台保活为可选功能。\n\n导入时会生成最长边不超过 2560 像素的本地副本，并重新编码，避免保留原图定位等 EXIF 元数据。\n\n横竖屏分别最多 30 张，按顺序轮换。卸载会删除副本和设置，原图不受影响。")},confirmButton={TextButton(onClick={about=false}){Text("知道了")}})
+ if(about) AlertDialog(onDismissRequest={about=false},title={Text("关于转景")},text={Text("转景 0.2.3\n\n免费开源 · Apache-2.0\n没有联网权限、广告 SDK 或统计服务。后台保活为可选功能。\n\n导入时会生成最长边不超过 2560 像素的本地副本，并重新编码，避免保留原图定位等 EXIF 元数据。\n\n横竖屏分别最多 30 张，按顺序轮换。卸载会删除副本和设置，原图不受影响。")},confirmButton={TextButton(onClick={about=false}){Text("知道了")}})
 }
 
 @Composable fun SceneImage(photo: Photo?,store: SceneStore,modifier: Modifier=Modifier,maxEdge: Int=768,onBitmap: (Bitmap?)->Unit={}) {

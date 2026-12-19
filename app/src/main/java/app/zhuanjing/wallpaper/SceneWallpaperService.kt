@@ -5,6 +5,7 @@ import android.app.WallpaperColors
 import android.content.SharedPreferences
 import android.content.res.Configuration
 import android.graphics.*
+import androidx.core.graphics.createBitmap
 import android.os.*
 import android.service.wallpaper.WallpaperService
 import android.view.Choreographer
@@ -141,7 +142,7 @@ class SceneWallpaperService: WallpaperService() {
    val key=target.portrait.toString()+"/"+target.photo+"/"+width+"/"+height
    if(colorKey==key || width<=0 || height<=0) return
    val ratio=128f/max(width,height)
-   val sample=Bitmap.createBitmap(max(1,(width*ratio).toInt()),max(1,(height*ratio).toInt()),Bitmap.Config.ARGB_8888)
+   val sample=createBitmap(max(1,(width*ratio).toInt()),max(1,(height*ratio).toInt()),Bitmap.Config.ARGB_8888)
    try {
     val canvas=Canvas(sample);canvas.scale(sample.width.toFloat()/width,sample.height.toFloat()/height)
     ScenePainter.draw(canvas,target,width.toFloat(),height.toFloat(),paint)

@@ -1,6 +1,7 @@
 package app.zhuanjing.wallpaper
 
 import android.graphics.Bitmap
+import androidx.core.graphics.createBitmap
 import android.graphics.Canvas as AndroidCanvas
 import android.graphics.Color as AndroidColor
 import android.graphics.LinearGradient
@@ -77,7 +78,7 @@ internal class PreviewBitmaps(private val store: SceneStore) {
 
 private fun demonstrationFrame(portrait: Boolean,hasPhoto: Boolean): SceneFrame {
  if(hasPhoto) return SceneFrame(null,null,portrait)
- val bitmap=Bitmap.createBitmap(if(portrait) 320 else 480,if(portrait) 480 else 320,Bitmap.Config.ARGB_8888)
+ val bitmap=createBitmap(if(portrait) 320 else 480,if(portrait) 480 else 320,Bitmap.Config.ARGB_8888)
  val canvas=AndroidCanvas(bitmap)
  val paint=Paint(Paint.ANTI_ALIAS_FLAG).apply {
   shader=LinearGradient(0f,0f,bitmap.width.toFloat(),bitmap.height.toFloat(),AndroidColor.rgb(48,64,102),AndroidColor.rgb(166,182,201),Shader.TileMode.CLAMP)

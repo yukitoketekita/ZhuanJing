@@ -1,6 +1,7 @@
 package app.zhuanjing.wallpaper
 
 import android.graphics.Bitmap
+import androidx.core.graphics.createBitmap
 import android.graphics.Canvas
 import android.graphics.Paint
 import kotlin.math.max
@@ -28,7 +29,7 @@ internal data class SceneMotion(
 
  private fun snapshot(width: Int,height: Int,paint: Paint,maxEdge: Int): SceneFrame {
   val scale=(maxEdge.toFloat()/max(width,height)).coerceAtMost(1f)
-  val bitmap=Bitmap.createBitmap(max(1,(width*scale).toInt()),max(1,(height*scale).toInt()),Bitmap.Config.ARGB_8888)
+  val bitmap=createBitmap(max(1,(width*scale).toInt()),max(1,(height*scale).toInt()),Bitmap.Config.ARGB_8888)
   val canvas=Canvas(bitmap)
   canvas.scale(bitmap.width.toFloat()/width,bitmap.height.toFloat()/height)
   draw(canvas,width.toFloat(),height.toFloat(),paint)
