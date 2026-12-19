@@ -19,7 +19,7 @@
 
 ### 从源码构建
 
-准备 JDK 17、Android SDK Platform 36 和 Build-Tools 36.0.0。在项目根目录执行以下命令。Windows 下请将 `./gradlew` 换成 `gradlew.bat`。
+准备 JDK 17、Android SDK Platform 37.2 和 Build-Tools 37.0.0。在项目根目录执行以下命令。Windows 下请将 `./gradlew` 换成 `gradlew.bat`。
 
 ```bash
 ./gradlew assembleDebug

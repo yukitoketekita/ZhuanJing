@@ -19,7 +19,7 @@ Android 8.0 以降に対応しています。更新には同じ鍵で署名し�
 
 ### ソースからビルド
 
-JDK 17、Android SDK Platform 36、Build-Tools 36.0.0 を用意し、プロジェクトのルートで次のコマンドを実行します。Windows では `./gradlew` を `gradlew.bat` に置き換えてください。
+JDK 17、Android SDK Platform 37.2、Build-Tools 37.0.0 を用意し、プロジェクトのルートで次のコマンドを実行します。Windows では `./gradlew` を `gradlew.bat` に置き換えてください。
 
 ```bash
 ./gradlew assembleDebug

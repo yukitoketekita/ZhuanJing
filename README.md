@@ -19,7 +19,7 @@ Requires Android 8.0 or later. To update an existing installation, use an APK si
 
 ### Build from source
 
-Install JDK 17, Android SDK Platform 36 and Build-Tools 36.0.0. Run the following in the project root. On Windows, use `gradlew.bat` in place of `./gradlew`.
+Install JDK 17, Android SDK Platform 37.2 and Build-Tools 37.0.0. Run the following in the project root. On Windows, use `gradlew.bat` in place of `./gradlew`.
 
 ```bash
 ./gradlew assembleDebug

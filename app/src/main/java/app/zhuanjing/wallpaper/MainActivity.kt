@@ -334,7 +334,9 @@ class MainActivity: ComponentActivity() {
      FilterChip(selected=draft.fit,onClick={draft=draft.copy(fit=true,zoom=1f,x=0f,y=0f)},label={Text("完整显示")})
      TextButton(onClick={draft=photo.copy(zoom=1f,x=0f,y=0f,fit=false)}) { Text("重置") }
     }
-    Slider(value=draft.zoom,onValueChange={draft=draft.copy(zoom=it)},valueRange=1f..4f,modifier=Modifier.semantics { contentDescription="壁纸缩放" })
+    val zoomState=remember { SliderState(draft.zoom,trackRange=1f..4f) }
+    zoomState.value=draft.zoom
+    Slider(state=zoomState,onValueChange={draft=draft.copy(zoom=it)},modifier=Modifier.semantics { contentDescription="壁纸缩放" })
     Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(12.dp)) {
      OutlinedButton(onClick={confirmRemove=true}) { Text("移除图片") }
      Button(onClick={onSave(draft)},Modifier.weight(1f)) { Text("保存裁剪") }

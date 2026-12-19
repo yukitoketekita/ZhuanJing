@@ -1,7 +1,7 @@
 plugins { id("com.android.application"); id("org.jetbrains.kotlin.plugin.compose") }
 android {
  namespace = "app.zhuanjing.wallpaper"
- compileSdk = 37
+ compileSdk { version = release(37) { minorApiLevel = 2 } }
  buildToolsVersion = "37.0.0"
  defaultConfig { applicationId = "app.zhuanjing.wallpaper"; minSdk = 26; targetSdk = 37; versionCode = 5; versionName = "0.2.3" }
  buildFeatures { compose = true }
