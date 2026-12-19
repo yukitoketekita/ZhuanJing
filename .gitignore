@@ -1,0 +1,14 @@
+.gradle/
+.kotlin/
+**/build/
+local.properties
+*.jks
+*.keystore
+.idea/
+
+.signing/
+*.apk
+*.idsig
+*.zip
+*.p12
+key.properties
